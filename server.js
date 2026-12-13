@@ -52,6 +52,16 @@ app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 app.use(cors({ origin: process.env.CORS_ORIGIN || '*', credentials: true }));
 
+// v2.2.1 FIX: Allow iframe embedding from Netlify (and any origin)
+// Without this, browsers may block the iframe or drop the connection
+app.use((req, res, next) => {
+  // Remove any existing X-Frame-Options that Render's platform might add
+  res.removeHeader('X-Frame-Options');
+  // Explicitly allow iframe embedding from any origin
+  res.setHeader('Content-Security-Policy', 'frame-ancestors *');
+  next();
+});
+
 // simple request logger (skip static assets to keep logs clean)
 app.use((req, res, next) => {
   if (!req.path.startsWith('/assets') && !req.path.endsWith('.css') && !req.path.endsWith('.js') && !req.path.endsWith('.svg') && !req.path.endsWith('.png')) {
