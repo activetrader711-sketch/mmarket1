@@ -1,0 +1,26 @@
+{
+  "name": "midas-market",
+  "version": "2.2.1",
+  "description": "MIDAS MARKET v2.1 - Lightweight PWA online store. Split-deployable: Render (Node API) + Netlify (PWA shell). Multi-crypto checkout with real-time price conversion, cart, auto-payment-verification, Google Sheets backend.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "launcher": "node launcher.js",
+    "healthcheck": "node scripts/healthcheck.js"
+  },
+  "dependencies": {
+    "compression": "^1.8.2",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "multer": "^2.5.0",
+    "node-fetch": "^3.3.2",
+    "nodemailer": "^6.9.16",
+    "qrcode": "^1.5.4"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#7DD3FC"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#g)"/>
+  <g transform="translate(200 150)">
+    <circle r="70" fill="#FFFFFF" opacity="0.6"/>
+    <text x="0" y="-10" text-anchor="middle" font-family="sans-serif" font-size="32" font-weight="800" fill="#0C4A6E">GIFTCARD</text>
+    <text x="0" y="22" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#92400E" font-weight="700">MIDAS MARKET</text>
+  </g>
+</svg>

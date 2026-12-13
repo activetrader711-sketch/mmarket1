@@ -1,0 +1,23 @@
+add a password reset form in the settings for admin dashboard, i should be able to reset password to from google sheet by just opening the sheet and change password in setting sheet 
+
+make the total sales card in overview clickable like other cards to open the total sales screen for admin dashboard
+
+each payment methods should have it's own on /off switch in the configure payment tab in admin dashboard settings
+
+when i refresh the index.html page the cart clears to empty, fix it so that data stores in user device browser so that when user refresh page by accident the cart doe not clear or empty until user clicks on clear cart
+
+during check out fix the issues of user not been able to switch between the 3 currency / payment method available for checkout
+
+change "check out with usdc" button that shows when user clicks on product to "update cart" button in index.html page
+
+when i connect and pull from data from google sheet the settings section in admin screen dashboard stops working or showing please fix such that even after i pull data from google sheet the setting screen section still works and displays for admin to update some other settings
+
+this new build is version v2.2.1
+
+git init
+git add .
+git commit -m "newm"
+git branch -M main
+git remote add origin https://github.com/activetrader711-sketch/mmm.git
+git push -u origin main
+

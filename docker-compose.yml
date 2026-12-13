@@ -1,0 +1,32 @@
+services:
+  midas-market:
+    build: .
+    container_name: midas-market
+    restart: unless-stopped
+    ports:
+      - "3030:3030"
+    env_file:
+      - .env
+    volumes:
+      # mount apps-script folder read-only so you can grab Code.gs easily
+      - ./apps-script:/app/apps-script:ro
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3030/api/settings"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  # ngrok tunnel - exposes the local container publicly over HTTPS
+  # Sign up at https://ngrok.com, get your authtoken, put it in .env as NGROK_AUTHTOKEN
+  ngrok:
+    image: ngrok/ngrok:latest
+    container_name: midas-ngrok
+    restart: unless-stopped
+    depends_on:
+      - midas-market
+    environment:
+      - NGROK_AUTHTOKEN=${NGROK_AUTHTOKEN}
+    command: http midas-market:3030 --domain=${NGROK_DOMAIN:-}
+    ports:
+      - "4040:4040"

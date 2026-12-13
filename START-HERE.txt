@@ -1,0 +1,71 @@
+═══════════════════════════════════════════════════════════════════
+  MIDAS MARKET v2.0  -  Quick Start
+═══════════════════════════════════════════════════════════════════
+
+  Requirements: Node.js 18+
+
+  EASIEST: Use the launcher
+  ─────────────────────────
+     bash launcher.sh
+     → Pick option 1 (First-time setup)
+     → Pick option 2 (Start app)
+
+  MANUAL:
+  ─────────────────────────
+     unzip midas-market-v2.0.zip
+     cd midas-market-v2.0
+     cp .env.example .env
+     npm install && npm start
+
+  Then open:
+     http://localhost:3030/            ← customer store
+     http://localhost:3030/admin.html  ← admin (admin / midas2026)
+
+═══════════════════════════════════════════════════════════════════
+  v2.0 SPLIT DEPLOYMENT (Render API + Netlify PWA)
+═══════════════════════════════════════════════════════════════════
+
+  1. Deploy API to Render:
+     - render.com → New → Blueprint → pick render.yaml
+     - Set secret env vars in dashboard
+     - Note URL: https://midas-market-api.onrender.com
+
+  2. Deploy PWA shell to Netlify:
+     - app.netlify.com → Deploy manually
+     - Drag-and-drop the netlify/ folder
+     - Edit netlify/config.js:
+         window.MM_API_BASE = 'https://midas-market-api.onrender.com'
+     - Redeploy
+
+  3. (Optional) ngrok for local API:
+     - ngrok http 3030  →  https://abc.ngrok-free.app
+     - Edit netlify/config.js with that URL
+     - OR append ?api=https://abc.ngrok-free.app to the page URL
+
+═══════════════════════════════════════════════════════════════════
+  v2.0 FEATURES
+═══════════════════════════════════════════════════════════════════
+
+  • Split deploy: Render (API) + Netlify (PWA shell w/ 2s loading screen)
+  • Launcher.sh: setup, start, dev, docker, ngrok, health, bug-detect, fix
+  • Local QR generation (/api/qr) - no external dependency
+  • Compression (gzip) + rate limiting (5/min on orders+tickets)
+  • Settings tabs (Branding / Marquee / Wallets / Contact / Auto-pay)
+  • Code.gs copy + download + preview in admin Google Sheet view
+  • Admin-set SMTP + TELEGRAM_BOT_TOKEN in Notifications tab
+  • Customer order tracking endpoint (/api/order-tracking)
+  • Health check script: npm run healthcheck
+
+═══════════════════════════════════════════════════════════════════
+  BEFORE GOING LIVE - set in .env or Render dashboard
+═══════════════════════════════════════════════════════════════════
+
+  ADMIN_PASSWORD            (default: midas2026)
+  SESSION_SECRET            (default: change-me-...)
+  MERCHANT_USDC_ADDRESS     (default: 0xMIDAS_..._REPLACE_ME)
+  ADMIN_TELEGRAM            (e.g. @your_username)
+  POLYGONSCAN_API_KEY       (free at polygonscan.com)
+  BSCSCAN_API_KEY           (free at bscscan.com)
+  SMTP_*  / TELEGRAM_BOT_TOKEN   (OR set in admin Notifications tab)
+
+═══════════════════════════════════════════════════════════════════

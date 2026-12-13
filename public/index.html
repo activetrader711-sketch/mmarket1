@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0EA5E9" />
+  <meta name="description" content="MIDAS MARKET v1.2 - Digital goods store with multi-crypto checkout (USDC Polygon, LTC, USDT BEP20)." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>MIDAS MARKET - Digital Goods Store</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" id="faviconLink" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- ============ MARQUEE WARNING BANNER (v1.2) ============ -->
+    <div class="marquee-banner" aria-label="No refund policy warning">
+      <div class="marquee-track" id="marqueeTrack">
+        <!-- text duplicated twice for seamless loop; populated by JS from settings -->
+      </div>
+    </div>
+
+    <!-- ============ HEADER ============ -->
+    <header class="app-header">
+      <div class="app-header-inner">
+        <a class="brand" href="index.html">
+          <img src="icon.svg" alt="MIDAS MARKET logo" id="brandLogo" />
+          <span class="brand-text" id="brandText">MIDAS MARKET</span>
+        </a>
+        <span class="badge gold" id="storeVersion">v1.2</span>
+        <div class="app-header-spacer"></div>
+        <div class="header-actions">
+          <!-- Cart button (v1.2) -->
+          <button class="btn btn-ghost btn-sm cart-btn" id="cartBtn" aria-label="Open cart" title="Cart">
+            🛒 <span class="cart-count-badge hidden" id="cartCountBadge">0</span>
+          </button>
+          <!-- v2.1: Track ticket button -->
+          <button class="btn btn-ghost btn-sm" id="trackTicketBtn" aria-label="Track ticket" title="Track your ticket">
+            🎫
+          </button>
+          <!-- Admin contact button (v1.2) -->
+          <button class="btn btn-ghost btn-sm" id="contactAdminBtn" aria-label="Contact admin" title="Contact admin">
+            💬
+          </button>
+          <!-- v2.1: Admin link hidden - admin accessed only via /admin.html URL -->
+          <button class="theme-toggle" data-theme-toggle aria-label="Toggle theme">
+            <span class="knob"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============ MAIN ============ -->
+    <main class="app-main">
+
+      <!-- hero -->
+      <section class="card hero-card mb-2" id="heroCard">
+        <h1 id="storeTagline">Digital goods, instant delivery, paid in crypto</h1>
+        <p id="storeSub" class="text-muted">Browse, click any product for full details, then checkout with USDC on Polygon. Telegram, WhatsApp, or email required so we can deliver.</p>
+      </section>
+
+      <!-- toolbar -->
+      <div class="toolbar">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input id="searchInput" class="input" type="search" placeholder="Search products..." autocomplete="off" />
+        </div>
+        <select id="categoryFilter" class="select" aria-label="Filter by category">
+          <option value="">All categories</option>
+        </select>
+        <select id="stockFilter" class="select" aria-label="Filter by stock">
+          <option value="">All stock</option>
+          <option value="in">In stock only</option>
+          <option value="out">Out of stock</option>
+        </select>
+        <select id="sortSelect" class="select" aria-label="Sort products">
+          <option value="new">Newest first</option>
+          <option value="price_asc">Price: Low to High</option>
+          <option value="price_desc">Price: High to Low</option>
+          <option value="name">Name (A-Z)</option>
+        </select>
+        <button id="clearBtn" class="btn btn-outline btn-sm" title="Clear filters">Clear</button>
+      </div>
+
+      <!-- v2.1: List/Grid view toggle (mobile only) -->
+      <div class="view-toggle-bar">
+        <button class="view-toggle-btn active" data-view="grid" id="viewGridBtn">▦ Grid</button>
+        <button class="view-toggle-btn" data-view="list" id="viewListBtn">☰ List</button>
+      </div>
+
+      <!-- v2.1: Payments disabled banner (shown when paymentsEnabled=false) -->
+      <div class="payments-disabled-banner hidden" id="paymentsDisabledBanner">
+        ⚠️ Checkout is temporarily disabled by the admin. Please check back soon.
+      </div>
+
+      <!-- product grid -->
+      <div id="productGrid" class="product-grid">
+        <div class="empty-state">
+          <div class="icon">⏳</div>
+          <div>Loading products...</div>
+        </div>
+      </div>
+
+      <!-- result count -->
+      <p class="text-xs text-faint text-center mt-2" id="resultCount"></p>
+
+      <!-- Contact admin CTA at bottom (v1.2) -->
+      <section class="card mt-2 text-center contact-cta">
+        <h2 style="font-size:1.1rem; margin-bottom:0.3rem;">Need help? Contact admin</h2>
+        <p class="text-muted" style="margin-bottom:0.8rem;">Questions about a product, your order, or a refund request? Reach out — we usually reply within a few hours.</p>
+        <button class="btn btn-gold" id="contactAdminBtn2">💬 Contact admin</button>
+      </section>
+
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer style="border-top:1px solid var(--border); padding:1rem 1.25rem; text-align:center; color:var(--text-faint); font-size:0.78rem;">
+      <div id="footerVersion">MIDAS MARKET v2.1</div>
+      <div class="text-xs mt-1">Future payments: Paystack, Flutterwave, Moniepoint, Opay, PalmPay, Stripe, Alipay, Square, SWIFT</div>
+      <!-- v1.2: No refund policy -->
+      <div class="no-refund-footer" id="noRefundFooter">⚠️ No Refund Policy — All sales are final. Read product descriptions carefully before paying. Digital goods are non-refundable once delivered.</div>
+    </footer>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/store.js"></script>
+</body>
+</html>

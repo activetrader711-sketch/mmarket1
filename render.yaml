@@ -1,0 +1,67 @@
+# Render blueprint for MIDAS MARKET v2.0
+# Deploy this Node.js API to Render: https://render.com/docs/blueprint-spec
+#
+# After deploying, you'll get a URL like https://midas-market.onrender.com
+# Paste that URL into netlify/config.js (window.MM_API_BASE) so the PWA shell
+# knows where to send API calls.
+
+services:
+  - type: web
+    name: midas-market-api
+    runtime: node
+    plan: free  # change to 'starter' for production
+    region: oregon  # or frankfurt / singapore - pick closest to your buyers
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /api/version
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: APP_VERSION
+        value: "2.0.0"
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD
+        sync: false  # set in Render dashboard - DO NOT commit
+      - key: SESSION_SECRET
+        sync: false  # set in Render dashboard - long random string
+      - key: MERCHANT_USDC_ADDRESS
+        sync: false  # your Polygon USDC wallet
+      - key: MERCHANT_LTC_ADDRESS
+        sync: false
+      - key: MERCHANT_USDT_BEP20_ADDRESS
+        sync: false
+      - key: ADMIN_TELEGRAM
+        sync: false
+      - key: ADMIN_WHATSAPP
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: POLYGONSCAN_API_KEY
+        sync: false
+      - key: BSCSCAN_API_KEY
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_SECURE
+        value: "false"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: SMTP_FROM
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: GOOGLE_SHEET_URL
+        sync: false
+      - key: CORS_ORIGIN
+        value: "*"
+    # Disk for uploaded product images (free plan: 1 GB)
+    disk:
+      name: midas-uploads
+      mountPath: /opt/render/project/src/public/uploads
+      sizeGB: 1

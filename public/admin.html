@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0EA5E9" />
+  <meta name="description" content="MIDAS MARKET admin dashboard" />
+  <title>MIDAS MARKET - Admin</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- ============ LOGIN SCREEN ============ -->
+  <div id="loginScreen" class="app-shell">
+    <main class="app-main" style="max-width:380px; display:flex; flex-direction:column; justify-content:center; align-items:center; min-height:80vh;">
+      <img src="icon.svg" alt="MIDAS MARKET" style="width:80px; height:80px; border-radius:20px; margin-bottom:1rem;" />
+      <h1 style="margin:0;">MIDAS MARKET</h1>
+      <p class="text-muted text-center" style="margin-bottom:1.5rem;">Admin sign-in</p>
+      <form id="loginForm" style="width:100%;">
+        <div class="field">
+          <label class="label" for="lu">Username</label>
+          <input id="lu" class="input" type="text" autocomplete="username" required />
+        </div>
+        <div class="field">
+          <label class="label" for="lp">Password</label>
+          <input id="lp" class="input" type="password" autocomplete="current-password" required />
+        </div>
+        <button type="submit" class="btn btn-gold btn-block">Sign in</button>
+        <p class="text-xs text-faint text-center mt-2">Default: admin / midas2026 (change in .env)</p>
+        <p class="text-xs text-center mt-1"><a href="index.html">&larr; Back to store</a></p>
+      </form>
+    </main>
+  </div>
+
+  <!-- ============ ADMIN SHELL (hidden until logged in) ============ -->
+  <div id="adminShell" class="admin-shell hidden">
+
+    <!-- backdrop for mobile drawer -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- sidebar -->
+    <aside class="admin-sidebar" id="adminSidebar">
+      <div class="sidebar-brand">
+        <img src="icon.svg" alt="" />
+        <span>MIDAS <span style="color:var(--accent-strong);">MARKET</span></span>
+        <button class="brand-close" id="sidebarCloseBtn" aria-label="Close sidebar">&times;</button>
+      </div>
+
+      <div class="sidebar-section-label">Main</div>
+      <button class="sidebar-item active" data-view="overview"><span>📊</span> Overview</button>
+      <button class="sidebar-item" data-view="products"><span>📦</span> Products <span class="count" id="cnt-products">0</span></button>
+      <button class="sidebar-item" data-view="categories"><span>🏷️</span> Categories</button>
+      <button class="sidebar-item" data-view="sales"><span>💰</span> Total Sales</button>
+
+      <div class="sidebar-section-label">Orders</div>
+      <button class="sidebar-item" data-view="pending"><span>⏳</span> Pending <span class="count" id="cnt-pending">0</span></button>
+      <button class="sidebar-item" data-view="paid"><span>✅</span> Paid / Fulfilled</button>
+      <button class="sidebar-item" data-view="cancelled"><span>❌</span> Cancelled</button>
+      <button class="sidebar-item" data-view="expired"><span>⌛</span> Expired</button>
+
+      <div class="sidebar-section-label">Support</div>
+      <button class="sidebar-item" data-view="tickets"><span>🎫</span> Tickets <span class="count" id="cnt-tickets">0</span></button>
+
+      <div class="sidebar-section-label">System</div>
+      <button class="sidebar-item" data-view="settings"><span>⚙️</span> Settings</button>
+      <button class="sidebar-item" data-view="sheet"><span>📈</span> Google Sheet</button>
+      <button class="sidebar-item" data-view="notify"><span>🔔</span> Notifications</button>
+
+      <button class="sidebar-item sidebar-logout" id="logoutBtn"><span>🚪</span> Logout</button>
+    </aside>
+
+    <!-- content -->
+    <main class="admin-content">
+      <div class="admin-topbar">
+        <div class="topbar-left">
+          <button class="sidebar-open-btn" id="sidebarOpenBtn" aria-label="Open sidebar">☰</button>
+          <h1 id="viewTitle">Overview</h1>
+          <span class="badge gold" id="adminVersionBadge" style="margin-left:0.5rem;">v1.2</span>
+        </div>
+        <div class="topbar-right">
+          <span class="live-pill" id="livePill"><span class="live-dot"></span> Live &middot; <span id="syncStatus">syncing...</span></span>
+          <!-- v1.2: notification sound mute/unmute -->
+          <button class="btn btn-ghost btn-sm" id="muteToggleBtn" title="Mute/unmute new-order sound" aria-label="Mute/unmute">
+            <span id="muteIcon">🔊</span>
+          </button>
+          <button class="theme-toggle" data-theme-toggle aria-label="Toggle theme"><span class="knob"></span></button>
+        </div>
+      </div>
+
+      <div id="viewContainer">
+        <div class="empty-state"><div class="icon">⏳</div><div>Loading...</div></div>
+      </div>
+    </main>
+
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
